@@ -64,9 +64,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .hdr.is-hidden{transform:translateY(-100%)}
 .hdr .wrap{
   display:flex;align-items:center;justify-content:space-between;
-  padding:18px var(--pad);flex-wrap:wrap;gap:10px 24px;
+  padding:12px var(--pad);flex-wrap:wrap;gap:10px 24px;
 }
-.hdr__logo{font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+.hdr__logo{display:flex;align-items:center}
+.hdr__logo img{display:block;height:60px;width:auto}
+@media (max-width:600px){.hdr__logo img{height:46px}}
 .hdr__nav{display:flex;gap:28px}
 .hdr__nav a{font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
 .hdr__nav a:hover,.hdr__nav a.is-active{color:var(--ink)}
