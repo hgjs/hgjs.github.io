@@ -54,7 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
         col.className = 'curated__col';
         cols.push(col);
       }
-      items.forEach((item, i) => cols[i % n].appendChild(item));
+      // 가장 짧은 컬럼에 다음 사진을 넣어 세 줄 높이를 최대한 맞춤 (img의 width/height 비율 사용)
+      const hs = new Array(n).fill(0);
+      items.forEach((item) => {
+        const img = item.querySelector('img');
+        const r = img && img.getAttribute('width') ? img.getAttribute('height') / img.getAttribute('width') : 1;
+        let k = 0;
+        for (let c = 1; c < n; c++) if (hs[c] < hs[k] - 0.001) k = c;
+        cols[k].appendChild(item);
+        hs[k] += r + 0.03;
+      });
       curatedGrid.innerHTML = '';
       cols.forEach(col => curatedGrid.appendChild(col));
     }

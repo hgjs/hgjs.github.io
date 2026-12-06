@@ -117,8 +117,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
    3개의 세로 컬럼(.curated__col)으로 나눠 담고, 각 컬럼은 사진 원래 비율 그대로
    쌓이는 방식으로 바꿨습니다 — 클릭도 안전하고 높이도 자연스럽게 들쭉날쭉해집니다. ---------- */
 .curated{padding:56px 0 80px}
-.curated__grid{display:flex;align-items:flex-start;gap:var(--gap)}
+.curated__grid{display:flex;align-items:stretch;gap:var(--gap)}
 .curated__col{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+/* 맨 아래 끝을 세 줄 모두 맞춤: 각 줄 마지막 사진이 남는 높이만큼 늘어나고 살짝 잘림 */
+.curated__col a:last-child{flex:1 1 auto;min-height:0}
+.curated__col a:last-child img{height:100%;object-fit:cover}
 .curated__col a{
   display:block;overflow:hidden;border-radius:var(--radius-sm);
 }
