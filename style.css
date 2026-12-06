@@ -161,6 +161,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .detail-hero h1{font-size:clamp(22px,3.4vw,32px);letter-spacing:-.01em}
 .bleed img,.bleed video{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.92) sepia(.02)}
 .shots{max-width:var(--maxw);margin:0 auto;padding:56px var(--pad) 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+.shots--one{grid-template-columns:1fr;max-width:1100px;justify-items:center}
+.shots--one img{width:auto;max-height:88vh}
+.masonry--js{columns:auto;display:flex;align-items:flex-start;gap:var(--gap)}
+.masonry__col{flex:1;min-width:0}
 .shots img{border-radius:var(--radius-sm);filter:saturate(.92) sepia(.02)}
 .shots .video-slot{
   grid-column:1 / -1;aspect-ratio:16/9;background:var(--card);
