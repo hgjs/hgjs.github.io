@@ -250,9 +250,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 /* ---------- work detail: 사진 칸 크기 통일 ----------
-   모든 사진을 같은 4:5 카드로, 칸을 꽉 채우게(cover) 보여주고 카드 사이를 넉넉히 띄움.
-   데스크톱 3열 · 태블릿 2열 · 모바일 1열. */
-.shots:not(.shots--one){grid-template-columns:repeat(3,1fr);gap:16px}
+   모든 사진을 같은 4:5 카드로 꽉 채우고(cover) 카드 사이를 띄움.
+   한 장만 덩그러니 남지 않게 사진 수에 따라 줄 수를 정함 (pages 생성기가 클래스 부여):
+   - shots--3 : 3의 배수 → 3열
+   - shots--2 : 그 외 → 2열, 홀수면 첫 사진(shots--lead)을 가로로 넓게 2칸 차지 */
+.shots:not(.shots--one){grid-template-columns:repeat(2,1fr);gap:16px}
+.shots.shots--3{grid-template-columns:repeat(3,1fr)}
 .shots:not(.shots--one) img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:var(--radius-sm)}
-@media (max-width:1000px){.shots:not(.shots--one){grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.shots:not(.shots--one){grid-template-columns:1fr;gap:12px}}
+.shots.shots--lead img:first-child{grid-column:1/-1;aspect-ratio:8/5}
+@media (max-width:640px){.shots:not(.shots--one),.shots.shots--3{grid-template-columns:1fr;gap:12px}.shots.shots--lead img:first-child{aspect-ratio:4/5}}
