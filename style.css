@@ -69,12 +69,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .hdr__logo{display:flex;align-items:center}
 .hdr__logo img{display:block;height:40px;width:auto}
 @media (max-width:600px){.hdr__logo img{height:34px}}
-.hdr__nav{display:flex;gap:28px}
-.hdr__nav a{font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.hdr__nav{display:flex;gap:36px}
+.hdr__nav a{font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
 .hdr__nav a:hover,.hdr__nav a.is-active{color:var(--ink)}
 @media (max-width:520px){
-  .hdr__nav{gap:16px}
-  .hdr__nav a{font-size:12px}
+  .hdr__nav{gap:18px}
+  .hdr__nav a{font-size:14px}
 }
 
 /* ---------- home: statement (메인 문장 + 짧은 자기소개) ---------- */
