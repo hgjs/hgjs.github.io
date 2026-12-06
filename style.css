@@ -151,6 +151,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .masonry__tile img{width:100%;filter:saturate(.92) sepia(.02);transition:transform .8s var(--ease)}
 .masonry__tile:hover img{transform:scale(1.03)}
 @media (max-width:640px){.masonry{columns:1 100%}}
+.masonry__empty{text-align:center;padding:40px var(--pad) 120px;font-size:13px;letter-spacing:.03em;color:var(--muted);line-height:1.8}
+.masonry__empty span{font-size:12px}
+.masonry__empty[hidden]{display:none}
 
 /* ---------- work detail ---------- */
 .detail-hero{padding:56px var(--pad) 32px}
