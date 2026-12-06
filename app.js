@@ -118,27 +118,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (a.getAttribute('href') === path) a.classList.add('is-active');
   });
 
-  /* ---------- work filters ---------- */
+  /* ---------- work: 매스너리 배치 + 카테고리 필터 ----------
+     CSS columns는 위→아래로 먼저 채워서, HTML 앞쪽 사진(00 대표작)이 왼쪽 줄에만 몰려요.
+     그래서 홈 그리드처럼 JS로 사진을 왼→오 순서로 줄마다 나눠 담아,
+     HTML에 먼저 적힌 사진이 화면 맨 위에 오도록 합니다. 필터를 누르면 보이는 사진만 다시 배치. */
+  const masonry = document.querySelector('.masonry');
   const filterBar = document.querySelector('.filters');
-  if (filterBar) {
-    const buttons = filterBar.querySelectorAll('button');
-    const tiles = document.querySelectorAll('.masonry__tile');
+  if (masonry) {
+    const tiles = Array.from(masonry.querySelectorAll('.masonry__tile'));
     const empty = document.querySelector('.masonry__empty');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const cat = btn.dataset.filter;
-        let visible = 0;
-        tiles.forEach(tile => {
-          const show = cat === 'all' || tile.dataset.cat === cat;
-          tile.style.display = show ? '' : 'none';
-          if (show) visible++;
-        });
-        // 사진이 아직 없는 카테고리(예: Pet, Tech)는 빈 화면 대신 안내 문구 표시
-        if (empty) empty.hidden = visible > 0;
-      });
+    const colsFor = (w) => (w <= 640 ? 1 : w <= 900 ? 2 : 3);
+    let currentCat = 'all';
+    let lastCols = 0;
+
+    function layoutWork(force) {
+      const n = colsFor(window.innerWidth);
+      if (!force && n === lastCols) return;
+      lastCols = n;
+      const shown = tiles.filter(t => currentCat === 'all' || t.dataset.cat === currentCat);
+      masonry.querySelectorAll('.masonry__col').forEach(c => c.remove());
+      const cols = [];
+      for (let c = 0; c < n; c++) {
+        const col = document.createElement('div');
+        col.className = 'masonry__col';
+        cols.push(col);
+        masonry.insertBefore(col, empty && empty.parentNode === masonry ? empty : null);
+      }
+      tiles.forEach(t => { t.style.display = 'none'; });
+      shown.forEach((t, i) => { t.style.display = ''; cols[i % n].appendChild(t); });
+      if (empty) empty.hidden = shown.length > 0;
+    }
+
+    masonry.classList.add('masonry--js');
+    layoutWork(true);
+    let workResize;
+    window.addEventListener('resize', () => {
+      clearTimeout(workResize);
+      workResize = setTimeout(() => layoutWork(false), 200);
     });
+
+    if (filterBar) {
+      const buttons = filterBar.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentCat = btn.dataset.filter;
+          layoutWork(true);
+        });
+      });
+    }
   }
 
   /* ---------- work detail: 좌우 화살표 키보드로도 프로젝트 이동 ---------- */
