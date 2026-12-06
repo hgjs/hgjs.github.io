@@ -250,5 +250,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 /* ---------- work detail: 사진 칸 크기 통일 ----------
-   세로·가로 사진이 섞여도 칸은 모두 같은 4:5 크기. 사진은 잘리지 않게 칸 안에 맞춤(contain). */
-.shots:not(.shots--one) img{width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--card)}
+   모든 사진을 같은 4:5 카드로, 칸을 꽉 채우게(cover) 보여주고 카드 사이를 넉넉히 띄움.
+   데스크톱 3열 · 태블릿 2열 · 모바일 1열. */
+.shots:not(.shots--one){grid-template-columns:repeat(3,1fr);gap:16px}
+.shots:not(.shots--one) img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:var(--radius-sm)}
+@media (max-width:1000px){.shots:not(.shots--one){grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.shots:not(.shots--one){grid-template-columns:1fr;gap:12px}}
