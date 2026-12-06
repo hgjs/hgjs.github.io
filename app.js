@@ -123,15 +123,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (filterBar) {
     const buttons = filterBar.querySelectorAll('button');
     const tiles = document.querySelectorAll('.masonry__tile');
+    const empty = document.querySelector('.masonry__empty');
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const cat = btn.dataset.filter;
+        let visible = 0;
         tiles.forEach(tile => {
           const show = cat === 'all' || tile.dataset.cat === cat;
           tile.style.display = show ? '' : 'none';
+          if (show) visible++;
         });
+        // 사진이 아직 없는 카테고리(예: Pet, Tech)는 빈 화면 대신 안내 문구 표시
+        if (empty) empty.hidden = visible > 0;
       });
     });
   }
