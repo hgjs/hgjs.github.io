@@ -248,3 +248,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .curated{padding:40px 0 56px}
   .about{padding:48px var(--pad) 72px}
 }
+
+/* ---------- work detail: 사진 칸 크기 통일 ----------
+   세로·가로 사진이 섞여도 칸은 모두 같은 4:5 크기. 사진은 잘리지 않게 칸 안에 맞춤(contain). */
+.shots:not(.shots--one) img{width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--card)}
