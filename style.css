@@ -109,6 +109,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .hero-main[data-hero="image"] video,
 .hero-main[data-hero="video"] img{display:none}
 @media (max-width:640px){.hero-main{aspect-ratio:3/4}}
+/* 메인 슬라이드: 사진을 겹쳐 두고 is-active만 보이게(페이드) */
+.hero-main .hero-link{position:relative}
+.hero-main .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform .8s var(--ease),filter .4s var(--ease)}
+.hero-main .hero-slide.is-active{opacity:1}
+@media (max-width:640px){.hero-main .hero-slide{object-position:var(--pos-m,50% 50%)}}
 
 /* ---------- home: curated grid (진짜 매스너리, 사파리 안전)
    ※ 예전 CSS 컬럼(columns:) 방식은 사파리에서 사진이 겹치거나 클릭이 엉뚱한 곳으로
