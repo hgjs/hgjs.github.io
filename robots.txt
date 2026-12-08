@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /work-detail.html
+
+Sitemap: https://hgjs.co.kr/sitemap.xml
