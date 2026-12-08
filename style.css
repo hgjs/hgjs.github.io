@@ -392,3 +392,38 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* footer: 좌우 40, 위아래 40 / 모바일은 세로 */
 .ftr{padding:40px var(--pad);align-items:center}
 @media (max-width:640px){.ftr{flex-direction:column;align-items:flex-start;gap:8px;padding:32px var(--pad) 40px}}
+
+/* ---------- 넓은 화면(1440px 이상): 피그마 1440 화면 비율 그대로 함께 커지기 ----------
+   --u = 피그마 1px. 1440에서는 1px, 2000px 모니터에서는 약 1.39px.
+   글자 크기·글 너비·여백이 모두 같은 비율로 커져서 글 사이가 벌어지지 않음. */
+:root{--u:1px}
+@media (min-width:1441px){
+  :root{--u:calc(100vw / 1440)}
+  :root{--pad:calc(40 * var(--u));--gap:calc(16 * var(--u));--sec:calc(160 * var(--u));--blk:calc(96 * var(--u));--head:calc(40 * var(--u))}
+  .hdr .wrap{height:calc(72 * var(--u))}
+  .hdr__logo img{height:calc(32 * var(--u))}
+  .hdr__nav{gap:calc(40 * var(--u))}
+  .hdr__nav a,.section-head h2,.section-head a,.about-row__label{font-size:calc(13 * var(--u))}
+  .hero-main{margin-top:calc(24 * var(--u))}
+  .hero-index{gap:calc(16 * var(--u));padding-top:calc(16 * var(--u));font-size:calc(12 * var(--u))}
+  .intro{gap:calc(40 * var(--u))}
+  .intro__lead{max-width:calc(680 * var(--u))}
+  .intro__title{font-size:calc(56 * var(--u))}
+  .intro__title-ko{margin-top:calc(20 * var(--u));font-size:calc(20 * var(--u))}
+  .intro__body{width:calc(440 * var(--u));padding-top:calc(12 * var(--u))}
+  .intro__en{font-size:calc(16 * var(--u))}
+  .intro__ko{margin-top:calc(24 * var(--u));font-size:calc(15 * var(--u))}
+  .about-row{grid-template-columns:calc(440 * var(--u)) minmax(0,calc(920 * var(--u)))}
+  .about__title{font-size:calc(48 * var(--u))}
+  .about__title-ko{margin-top:calc(20 * var(--u));font-size:calc(20 * var(--u))}
+  .about__cols{grid-template-columns:repeat(2,minmax(0,calc(420 * var(--u))));gap:calc(40 * var(--u));margin-top:calc(64 * var(--u))}
+  .about__en,.about__ko{font-size:calc(15 * var(--u))}
+  .about__num{font-size:calc(96 * var(--u));margin-bottom:calc(20 * var(--u))}
+  .about__num + .about__en{font-size:calc(16 * var(--u))}
+  .about__num ~ .about__ko{margin-top:calc(20 * var(--u))}
+  .about__note{margin-top:calc(40 * var(--u))}
+  .about__note .about__ko{margin-top:calc(6 * var(--u));font-size:calc(14 * var(--u))}
+  .about__links{gap:calc(12 * var(--u));margin-top:calc(24 * var(--u))}
+  .about__links a{font-size:calc(28 * var(--u))}
+  .ftr{font-size:calc(12 * var(--u));padding:calc(40 * var(--u)) var(--pad)}
+}
