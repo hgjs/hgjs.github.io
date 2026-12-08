@@ -278,3 +278,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .shots.shots--rows img.s-p{aspect-ratio:4/5}
 .shots.shots--rows img.s-solo{grid-column:2/6;aspect-ratio:4/5}
 @media (max-width:640px){.shots.shots--rows{gap:12px}.shots.shots--rows img,.shots.shots--rows img.s-half,.shots.shots--rows img.s-third,.shots.shots--rows img.s-solo{grid-column:1/-1}}
+
+/* ---------- 영문 아래 한국어 병기 줄 ---------- */
+.statement__lead .ko{display:block;font-size:.5em;color:var(--muted);margin-top:10px;letter-spacing:0}
+.statement__body .ko,.pagehero__body .ko{display:block;margin-top:8px}
+.about__statement .ko{display:block;font-size:.62em;color:var(--muted);margin-top:10px}
+.about__body .en{display:block;margin-top:14px}
+.about__career{margin-top:-36px}
+.about__note{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.ftr__links a:hover{color:var(--ink)}
