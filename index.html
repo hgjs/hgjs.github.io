@@ -42,7 +42,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "name": "H. GEUNN STUDIO", "alternateName": ["H.근 스튜디오", "HGJS"], "url": "https://hgjs.co.kr/"}
 </script>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -59,12 +59,6 @@
 <main>
 
   <h1 class="sr-only">H. GEUNN STUDIO (H.근 스튜디오) — Product &amp; Space Photography, Seoul</h1>
-
-  <!-- 메인 문장 + 짧은 자기소개: 아래 두 문단을 원하는 내용으로 교체하세요 -->
-  <div class="statement reveal">
-    <p class="statement__lead">From the smallest detail to the whole space.<span class="ko">작은 디테일부터 공간 전체까지.</span></p>
-    <p class="statement__body">H. GEUNN STUDIO is a product and space photography studio in Seoul. Skincare, food, objects, small devices, and the rooms they live in, shaped with light, texture, and calm composition.<span class="ko">H.근 스튜디오는 서울의 제품·공간 촬영 스튜디오입니다. 손에 쥐는 작은 제품부터 그 제품이 놓일 공간까지, 빛과 질감으로 담습니다.</span></p>
-  </div>
 
   <!-- 메인 비주얼: 사진 또는 영상.
        data-hero="image" ↔ "video" 값만 바꾸면 전환됩니다.
@@ -83,6 +77,24 @@
       -->
     </a>
   </section>
+  <p class="hero-index" aria-hidden="true"><span class="is-active">01</span><span>02</span><span>03</span></p>
+
+  <!-- 소개: 왼쪽 큰 문장 / 오른쪽 소개글 (피그마 초안 v1) -->
+  <section class="intro reveal">
+    <div class="intro__lead">
+      <p class="intro__title">From the smallest detail<br class="br-d"> to the whole space.</p>
+      <p class="intro__title-ko">작은 디테일부터 공간 전체까지.</p>
+    </div>
+    <div class="intro__body">
+      <p class="intro__en">H. GEUNN STUDIO is a product and space photography studio in Seoul. Skincare, food, objects, small devices, and the rooms they live in, shaped with light, texture, and calm composition.</p>
+      <p class="intro__ko">H.근 스튜디오는 서울의 <br class="br-m">제품·공간 촬영 스튜디오입니다.<br>손에 쥐는 작은 제품부터 <br class="br-m">그 제품이 놓일 공간까지,<br>빛과 질감으로 담습니다.</p>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Selected Work</h2>
+    <a href="work.html">View all&nbsp;&nbsp;→</a>
+  </div>
 
   <!-- 큐레이션 이미지: 3열로 계속 아래로. 사진을 누르면 검정 배경 팝업(라이트박스)으로 크게 보이고,
        양옆 화살표로 홈에 있는 사진·영상만 계속 돌려볼 수 있습니다. (Work 페이지처럼 다른 페이지로 이동하지 않습니다) -->
@@ -140,6 +152,6 @@
   <p class="lightbox__count"></p>
 </div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const curatedGrid = document.querySelector('.curated__grid');
   if (curatedGrid) {
     const items = Array.from(curatedGrid.children);
-    const columnsFor = (w) => (w <= 480 ? 1 : w <= 800 ? 2 : 3);
+    const columnsFor = (w) => (w <= 800 ? 2 : 3); // 모바일도 2열 (피그마 초안 v1)
 
     function layoutMasonry() {
       const n = columnsFor(window.innerWidth);
@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSlides[heroIndex].classList.remove('is-active');
       heroIndex = (heroIndex + 1) % heroSlides.length;
       next.classList.add('is-active');
+      document.querySelectorAll('.hero-index span').forEach((el, i) => el.classList.toggle('is-active', i === heroIndex));
     }, 5500);
   }
 

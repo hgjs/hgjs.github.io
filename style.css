@@ -290,3 +290,103 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* 화면엔 안 보이고 검색엔진·스크린리더만 읽는 글자 */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 한국어는 단어 중간·어절 중간에서 줄이 끊기지 않게 */
+.ko,.about__body,.about__note,.about__career{word-break:keep-all}
+
+/* ==========================================================
+   v2 레이아웃 (피그마 초안 v1, 2026-12-08)
+   여백 규칙 — 데스크톱 / 모바일(≤640px)
+   좌우 40 / 20 · 큰 구역 160 / 96 · 구분선 위아래 96 / 64
+   제목→내용 40 / 24 · 영어→한국어 20 / 12 · 사진 간격 16 / 8
+   ========================================================== */
+:root{--pad:40px;--gap:16px;--sec:160px;--blk:96px;--head:40px}
+@media (max-width:640px){:root{--pad:20px;--gap:8px;--sec:96px;--blk:64px;--head:24px}}
+.br-m{display:none}
+@media (max-width:640px){.br-m{display:inline}.br-d{display:none}}
+
+/* header 72 / 56 */
+.hdr .wrap{max-width:none;height:72px;padding:0 var(--pad);flex-wrap:nowrap}
+.hdr__logo img{height:32px}
+.hdr__nav{gap:40px}
+.hdr__nav a{font-size:13px;letter-spacing:.06em}
+@media (max-width:640px){
+  .hdr .wrap{height:56px}
+  .hdr__logo img{height:24px}
+  .hdr__nav{gap:20px}
+  .hdr__nav a{font-size:13px}
+}
+
+/* home: hero (여백 안쪽, 1360×800 비율) + 슬라이드 번호 */
+.hero-main{margin:24px var(--pad) 0;aspect-ratio:1360/800;border-radius:0}
+@media (max-width:640px){.hero-main{margin-top:16px;aspect-ratio:4/5}}
+.hero-index{display:flex;gap:16px;padding:16px var(--pad) 0;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.hero-index span{transition:color .6s}
+.hero-index span.is-active{color:var(--ink)}
+@media (max-width:640px){.hero-index{gap:12px;padding-top:12px;font-size:11px}}
+
+/* home: intro 두 칸 */
+.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:var(--sec) var(--pad)}
+.intro__lead{max-width:680px}
+.intro__title{font-size:56px;line-height:1.15;letter-spacing:-.025em}
+.intro__title-ko{margin-top:20px;font-size:20px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.intro__body{width:440px;flex:none;padding-top:12px}
+.intro__en{font-size:16px;line-height:1.7;color:var(--muted)}
+.intro__ko{margin-top:24px;font-size:15px;line-height:1.8;color:var(--muted);letter-spacing:0;word-break:keep-all}
+@media (max-width:1100px){.intro__title{font-size:44px}.intro__body{width:380px}}
+@media (max-width:640px){
+  .intro{flex-direction:column;gap:40px}
+  .intro__title{font-size:32px;line-height:1.2;letter-spacing:-.02em}
+  .intro__title-ko{margin-top:12px;font-size:17px}
+  .intro__body{width:auto;padding-top:0}
+  .intro__en{font-size:15px}
+  .intro__ko{margin-top:20px;font-size:14px}
+}
+
+/* 구역 제목 줄 (Selected Work ··· View all →) */
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--pad) var(--head)}
+.section-head h2,.section-head a{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.section-head a{color:var(--muted)}
+.section-head a:hover{color:var(--ink)}
+@media (max-width:640px){.section-head h2,.section-head a{font-size:12px}}
+.curated{padding:0 0 var(--sec)}
+.curated .wrap{max-width:none}
+
+/* about: 왼쪽 작은 제목 / 오른쪽 내용, 구역마다 가는 선 */
+.about{max-width:none;margin:0;text-align:left;padding:var(--sec) var(--pad)}
+.about-row{display:grid;grid-template-columns:440px minmax(0,920px);padding:var(--blk) 0;border-top:1px solid var(--line)}
+.about-row:first-child{padding-top:0;border-top:none}
+.about-row:last-child{padding-bottom:0}
+.about-row__label{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.about__title{font-size:48px;line-height:1.18;letter-spacing:-.025em}
+.about__title-ko{margin-top:20px;font-size:20px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.about__cols{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:40px;margin-top:64px}
+.about__en{font-size:15px;line-height:1.7;color:var(--muted)}
+.about__ko{font-size:15px;line-height:1.8;color:var(--muted);letter-spacing:0;word-break:keep-all}
+.about__num{font-size:96px;font-weight:300;line-height:1;letter-spacing:-.04em;margin-bottom:20px}
+.about__num + .about__en{font-size:16px}
+.about__num ~ .about__ko{margin-top:20px}
+.about__note{margin-top:40px}
+.about__note .about__ko{margin-top:6px;font-size:14px}
+.about__links{flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.about__links a{font-size:28px;letter-spacing:-.015em;line-height:1.3}
+@media (max-width:1100px){.about-row{grid-template-columns:240px minmax(0,1fr)}}
+@media (max-width:640px){
+  .about-row{grid-template-columns:1fr;gap:24px}
+  .about__title{font-size:30px;line-height:1.22;letter-spacing:-.02em}
+  .about__title-ko{margin-top:12px;font-size:16px}
+  .about__cols{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .about__en,.about__ko{font-size:14px}
+  .about__num{font-size:64px;letter-spacing:-.03em;margin-bottom:12px}
+  .about__num + .about__en{font-size:14px}
+  .about__num ~ .about__ko{margin-top:12px}
+  .about__note{margin-top:24px}
+  .about__note .about__ko{font-size:13px}
+  .about__links{gap:10px;margin-top:20px}
+  .about__links a{font-size:20px}
+}
+.about-row.reveal:first-child{opacity:1}
+
+/* footer: 좌우 40, 위아래 40 / 모바일은 세로 */
+.ftr{padding:40px var(--pad);align-items:center}
+@media (max-width:640px){.ftr{flex-direction:column;align-items:flex-start;gap:8px;padding:32px var(--pad) 40px}}
