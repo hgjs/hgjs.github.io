@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HGJS — Photography</title>
 <meta name="description" content="Beauty · Food & Beverage · Health & Wellness · Lifestyle · Pet · Tech · Space photography.">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -34,7 +34,10 @@ Currently open to new collaborations.</p>
        영상은 유튜브(미등록) 임베드를 직접 붙여넣어 사용하세요. -->
   <section class="hero-main reveal" data-hero="image">
     <a class="hero-link lightbox-trigger" href="#">
-      <img class="hero-media" src="images/beauty/beauty-cushion-001-00.jpg" alt="Beauty 001 — product photography by HGJS" draggable="false">
+      <!-- 메인 슬라이드 3장: 5.5초마다 천천히 겹쳐지며 바뀜. 2·3번째는 첫 사진이 뜬 뒤에 불러옴(data-src) -->
+      <img class="hero-media hero-slide is-active" src="images/lifestyle/lifestyle-object-226-00.jpg" alt="Lifestyle 226 — product photography by HGJS" draggable="false" style="--pos-m:22% 50%">
+      <img class="hero-media hero-slide" data-src="images/space/space-kitchen-293-00.jpg" alt="Space 293 — space photography by HGJS" draggable="false">
+      <img class="hero-media hero-slide" data-src="images/lifestyle/lifestyle-white-porcelain-203-00.jpg" alt="Lifestyle 203 — product photography by HGJS" draggable="false">
       <!-- 영상으로 전환 시 위 img를 지우고 아래 iframe의 주석을 해제하세요
       <div class="hero-media" style="position:relative">
         <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=VIDEO_ID&controls=0&modestbranding=1&rel=0"
@@ -99,6 +102,6 @@ Currently open to new collaborations.</p>
   <p class="lightbox__count"></p>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

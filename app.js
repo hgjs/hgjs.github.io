@@ -198,6 +198,25 @@ document.addEventListener('DOMContentLoaded', () => {
     totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
+  /* ---------- 메인 슬라이드 (홈 첫 화면 사진 3장, 5.5초마다 페이드) ---------- */
+  const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  if (heroSlides.length > 1) {
+    const loadRest = () => heroSlides.forEach((img) => {
+      if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    });
+    if (document.readyState === 'complete') loadRest(); else window.addEventListener('load', loadRest);
+    let heroIndex = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) setInterval(() => {
+      if (document.hidden || document.getElementById('lightbox')?.classList.contains('is-open')) return;
+      const next = heroSlides[(heroIndex + 1) % heroSlides.length];
+      if (!next.complete || !next.naturalWidth) return; // 아직 안 불러온 사진은 건너뛰지 않고 기다림
+      heroSlides[heroIndex].classList.remove('is-active');
+      heroIndex = (heroIndex + 1) % heroSlides.length;
+      next.classList.add('is-active');
+    }, 5500);
+  }
+
   /* ---------- lightbox (홈 사진·영상 팝업, 좌우 화살표로 홈 안에서만 순환) ---------- */
   const lightbox = document.getElementById('lightbox');
   if (lightbox) {
@@ -212,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function render() {
       const el = triggers[current];
       const video = el.querySelector('iframe');
-      const img = el.querySelector('img');
+      const img = el.querySelector('img.is-active') || el.querySelector('img');
       stage.innerHTML = '';
       if (video) {
         const iframe = document.createElement('iframe');
