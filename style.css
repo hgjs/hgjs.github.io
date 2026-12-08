@@ -3,6 +3,8 @@
    개인 포토그래퍼 포트폴리오. 웜 뉴트럴, weight 400, 여백 중심, 그림자 없음.
    ========================================================== */
 
+/* 피그마 초안과 같은 글꼴: 영어 Inter, 한국어 Noto Sans KR (프리텐다드는 예비) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Sans+KR:wght@400&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
 
 :root{
@@ -17,7 +19,7 @@
   --maxw:1900px;
   --pad:24px;
   --gap:2px;
-  --ff:'PretendardVariable','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  --ff:'Inter','Noto Sans KR','PretendardVariable','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
   --dur:.9s;
   --ease:cubic-bezier(.16,1,.3,1);
 }
