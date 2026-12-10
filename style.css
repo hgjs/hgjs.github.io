@@ -428,12 +428,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .ftr{font-size:calc(12 * var(--u));padding:calc(40 * var(--u)) var(--pad)}
 }
 
-/* 명함 로고(금색, 글자 포함) — 헤더 88/72, 로고 56/52. 모바일에서 상대적으로 더 크게 */
+/* 명함 로고(금색, 글자 포함) — 헤더 88/60, 로고 56/36. 모바일에서 상대적으로 더 크게 */
 .hdr .wrap{height:88px}
 .hdr__logo img{height:56px;width:auto}
 @media (max-width:640px){
-  .hdr .wrap{height:72px}
-  .hdr__logo img{height:52px}
+  .hdr .wrap{height:60px}
+  .hdr__logo img{height:36px}
 }
 @media (min-width:1441px){
   .hdr .wrap{height:calc(88 * var(--u))}
