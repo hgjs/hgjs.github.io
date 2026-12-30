@@ -463,11 +463,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #what-we-do{scroll-margin-top:100px}
 @media (max-width:1100px){.svc__title,.svc-card__title{font-size:20px}}
 @media (max-width:640px){
-  .svc{grid-template-columns:1fr;gap:40px}
-  .svc__num{margin-top:16px;font-size:12px}
-  .svc__title{font-size:20px}
-  .svc__en{font-size:14px}
-  .svc__ko{font-size:13px}
+  /* 휴대폰: 사진은 왼쪽 작은 정사각형, 글은 오른쪽 (사진이 글을 덮지 않게) */
+  .svc{grid-template-columns:1fr;gap:0}
+  .svc__item{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+  .svc__item:last-child{border-bottom:1px solid var(--line)}
+  .svc__img{grid-row:1 / span 4;aspect-ratio:1/1}
+  .svc__num{margin-top:0;font-size:11px}
+  .svc__title{margin-top:4px;font-size:17px}
+  .svc__en{margin-top:6px;font-size:13px;line-height:1.55}
+  .svc__ko{margin-top:2px;font-size:12.5px;line-height:1.6}
   .svc-cards{grid-template-columns:1fr;gap:40px;margin-top:40px}
   .svc-card__title{font-size:20px}
 }
